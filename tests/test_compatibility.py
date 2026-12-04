@@ -6,7 +6,7 @@ asserting byte-for-byte identical output.
 """
 
 import copy
-import datetime
+import datetime as dt
 import os
 
 import pytest
@@ -1028,25 +1028,25 @@ class TestFilterCut:
 
 class TestFilterDate:
     def test_format(self, stock, cyth):
-        dt = datetime.datetime(2024, 1, 15, 14, 30, 0)
-        _m(stock, cyth, '{{ val|date:"Y-m-d" }}', {"val": dt})
+        value = dt.datetime(2024, 1, 15, 14, 30, 0)
+        _m(stock, cyth, '{{ val|date:"Y-m-d" }}', {"val": value})
 
     def test_format_time(self, stock, cyth):
-        dt = datetime.datetime(2024, 1, 15, 14, 30, 0)
-        _m(stock, cyth, '{{ val|date:"H:i" }}', {"val": dt})
+        value = dt.datetime(2024, 1, 15, 14, 30, 0)
+        _m(stock, cyth, '{{ val|date:"H:i" }}', {"val": value})
 
     def test_date_object(self, stock, cyth):
-        d = datetime.date(2024, 6, 15)
+        d = dt.date(2024, 6, 15)
         _m(stock, cyth, '{{ val|date:"j F Y" }}', {"val": d})
 
     def test_time_object(self, stock, cyth):
-        t = datetime.time(14, 30, 0)
+        t = dt.time(14, 30, 0)
         _m(stock, cyth, '{{ val|time:"H:i" }}', {"val": t})
 
     def test_no_format(self, stock, cyth):
         """Without format argument, uses default DATE_FORMAT."""
-        dt = datetime.datetime(2024, 1, 15, 14, 30, 0)
-        _m(stock, cyth, "{{ val|date }}", {"val": dt})
+        value = dt.datetime(2024, 1, 15, 14, 30, 0)
+        _m(stock, cyth, "{{ val|date }}", {"val": value})
 
     def test_non_date(self, stock, cyth):
         """Non-date value should render as empty string."""
@@ -1276,12 +1276,12 @@ class TestFilterStriptags:
 
 class TestFilterTime:
     def test_basic(self, stock, cyth):
-        t = datetime.time(14, 30, 0)
+        t = dt.time(14, 30, 0)
         _m(stock, cyth, '{{ val|time:"H:i" }}', {"val": t})
 
     def test_datetime(self, stock, cyth):
-        dt = datetime.datetime(2024, 1, 15, 14, 30, 45)
-        _m(stock, cyth, '{{ val|time:"H:i:s" }}', {"val": dt})
+        value = dt.datetime(2024, 1, 15, 14, 30, 45)
+        _m(stock, cyth, '{{ val|time:"H:i:s" }}', {"val": value})
 
 
 class TestFilterTitle:
@@ -2003,19 +2003,19 @@ class TestUseTZ:
         import zoneinfo
 
         tz = zoneinfo.ZoneInfo("UTC")
-        dt = datetime.datetime(2024, 6, 15, 14, 30, 0, tzinfo=tz)
-        _m(stock, cyth, "{{ dt }}", {"dt": dt})
+        value = dt.datetime(2024, 6, 15, 14, 30, 0, tzinfo=tz)
+        _m(stock, cyth, "{{ dt }}", {"dt": value})
 
     @override_settings(USE_TZ=True)
     def test_naive_datetime_rendering(self, stock, cyth):
         """Naive datetime with USE_TZ=True should render identically."""
-        dt = datetime.datetime(2024, 6, 15, 14, 30, 0)
-        _m(stock, cyth, "{{ dt }}", {"dt": dt})
+        value = dt.datetime(2024, 6, 15, 14, 30, 0)
+        _m(stock, cyth, "{{ dt }}", {"dt": value})
 
     @override_settings(USE_TZ=True)
     def test_date_rendering_with_use_tz(self, stock, cyth):
         """Date (not datetime) should render identically with USE_TZ=True."""
-        d = datetime.date(2024, 6, 15)
+        d = dt.date(2024, 6, 15)
         _m(stock, cyth, "{{ d }}", {"d": d})
 
 
