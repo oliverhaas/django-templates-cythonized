@@ -40,7 +40,7 @@ dev = [
   "Cython==3.2.4",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
-  "pytest-codspeed==5.0.4",
+  "pytest-codspeed==5.1.0",
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
   "ruff==0.17.6",
