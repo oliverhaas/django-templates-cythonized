@@ -43,7 +43,7 @@ dev = [
   "pytest-codspeed==5.1.0",
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
 ]
 
 [tool.setuptools.packages.find]
